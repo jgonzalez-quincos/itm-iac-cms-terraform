@@ -54,9 +54,9 @@ resource "google_sql_user" "wordpress_user" {
 
 # 4. Containerized Service (Cloud Run running WordPress CMS)
 resource "google_cloud_run_v2_service" "wordpress" {
-  name                = "wordpress-cms"
-  location            = var.region
-  ingress             = "INGRESS_TRAFFIC_ALL"
+  name     = "wordpress-cms"
+  location = var.region
+  ingress  = "INGRESS_TRAFFIC_ALL"
 
   template {
     service_account = google_service_account.cms_sa.email
